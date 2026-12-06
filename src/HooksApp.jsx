@@ -1,9 +1,8 @@
+import { Counter } from "./components/Counter"
 export const HooksApp = () => {
   return (
     <div>
-      <h1>
-        Hooks App
-      </h1>
+      <Counter/>
     </div>
   )
 }
