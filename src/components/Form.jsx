@@ -1,26 +1,17 @@
-import { useState } from "react"
+import useForm from "../hooks/useForm"
 
 const Form = () => {
     
-    const [formState, setFormState] = useState({
-        userName: "Gerardo Pleites",
-        email: "gerardo@gmail.com",
-        password: "123456"
-    })
-
-    // why do we need to deestructure here?
-    const { userName, email, password } = formState
-    
-    // Why do we need target destructured and why don't we need event?
-    const onInputChange = ({target}) => {
-        // I don't understand anything 
-        const { name, value } = target
-        
-        setFormState({
-            ...formState,
-            [name]: value
-        })
+    const initialForm = {
+        userName: "",
+        email: "",
+        password: ""
     }
+
+    const {formState, onInputChange} = useForm(initialForm)
+
+    const { userName, email, password } = formState
+
 
     const onSubmit = (event) => {
         event.preventDefault()
