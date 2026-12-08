@@ -1,9 +1,9 @@
-import Counter from "./components/Counter"
+import Form from "./components/Form"
 
 export const HooksApp = () => {
   return (
     <div>
-      <Counter/>
+      <Form/>
     </div>
   )
 }
