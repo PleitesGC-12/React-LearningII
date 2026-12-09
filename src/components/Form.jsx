@@ -1,28 +1,20 @@
-import { useState } from "react"
+import useForm from "../hooks/useForm"
 
 const Form = () => {
 
-    const [formState, setFormState] = useState({
-        userName: "Gerardo Pleites",
-        email: "gerardo@gmail.com",
-        password: "123456"
-    })
-    
-    // deestructuring: take these properties out of the object and make variables with the same names
-    const { userName, email, password } = formState
-
-    const onInputChange = ({target}) => {
-        
-        // from the target we only want to access the name and the value
-        const { name, value} = target
-
-        // we copy the original object and overrides the key that appears twice
-        setFormState({
-            ...formState,
-            [name]: value
-        })
-
+    // This is the initial configuration we give to the hook
+    const initialForm = {
+        userName: "",
+        email: "",
+        password: ""
     }
+    
+    // we pass the initialForm from above as an argument to the hook
+    const { formState, onInputChange } = useForm(initialForm)
+
+    // we extract the properties we need from the formState
+    const { userName, email, password } = formState
+    
 
     const onSubmit = (event) => {
         event.preventDefault()
