@@ -1,10 +1,9 @@
-import Form from "./components/Form"
+import Users from "./components/Users"
 
 export const HooksApp = () => {
   return (
     <div>
-      <h1>Hooks App</h1>
-      <Form/>
+      <Users/>
     </div>
   )
 }
