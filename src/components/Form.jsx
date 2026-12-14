@@ -1,7 +1,10 @@
+import { useEffect, useRef } from "react"
 import useForm from "../hooks/useForm"
 
 const Form = () => {
     
+    const focusRef = useRef()
+
     const initialForm = {
         userName: "",
         email: "",
@@ -17,6 +20,11 @@ const Form = () => {
         event.preventDefault()
         console.log(formState)
     }
+
+    
+    useEffect( () => {
+        focusRef.current.focus()
+    }, [])
 
     return (
     // In jsx the input should be closed with  />
@@ -36,7 +44,8 @@ const Form = () => {
 
             <div className="form-group">
                 <label htmlFor="email">Email address</label>
-                <input 
+                <input
+                    ref={focusRef}
                     type="email" 
                     className="form-control" 
                     name="email" 
