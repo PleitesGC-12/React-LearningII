@@ -1,9 +1,9 @@
-import Form from "./components/Form"
+import HeavyCalculations from "./components/HeavyCalculations"
 
 export const HooksApp = () => {
   return (
     <div>
-      <Form/>
+      <HeavyCalculations/>
     </div>
   )
 }
