@@ -1,9 +1,9 @@
-import HeavyCalculations from "./components/HeavyCalculations"
+import Callback from "./components/Callback"
 
 export const HooksApp = () => {
   return (
     <div>
-      <HeavyCalculations/>
+      <Callback/>
     </div>
   )
 }
