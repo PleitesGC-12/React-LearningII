@@ -1,10 +1,9 @@
-import Callback from "./components/Callback"
+import TasksList from "./components/TasksList"
 
 export const HooksApp = () => {
   return (
     <div>
-      <Callback/>
+      <TasksList/>
     </div>
   )
 }
-
