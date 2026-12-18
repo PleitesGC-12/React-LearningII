@@ -1,14 +1,18 @@
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import { Increment } from "./Increment"
 
-const CallBack = () => {
+const Callback = () => {
     
     const [counter, setCounter] = useState(0)
 
     // 2. to solve that problem we can use the hook 'useCallback'
-    const incrementFather = (val) => {
-        setCounter(counter + val)
-    }
+    // we can read it like this: save the function itself and return the same one on every render, unless a dependency changes.
+    const incrementFather = useCallback( (val) => {
+        // we are memorizing the internal reference of counter stored in setCounter
+        setCounter(count => count + val)
+    }, [])
+
+
 
     return (
         <div>
@@ -19,4 +23,4 @@ const CallBack = () => {
     )
 }
 
-export default CallBack
+export default Callback

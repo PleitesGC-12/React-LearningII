@@ -1,9 +1,9 @@
-import CallBack from "./components/CallBack"
+import Callback from "./components/Callback"
 
 export const HooksApp = () => {
   return (
     <div>
-      <CallBack/>
+      <Callback/>
     </div>
   )
 }
