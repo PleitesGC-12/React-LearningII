@@ -1,6 +1,8 @@
+import React from "react"
 
 // this function is the child component
-const Increment = ({ increment }) => {
+// only re-render this component if its props changed
+const Increment = React.memo(({ increment }) => {
 
     // 1. Here we have a problem, each time we click on the button, it repaints
     console.log("I'm repainting")
@@ -11,5 +13,6 @@ const Increment = ({ increment }) => {
         </div>
     )
 }
+)
 
 export default Increment
